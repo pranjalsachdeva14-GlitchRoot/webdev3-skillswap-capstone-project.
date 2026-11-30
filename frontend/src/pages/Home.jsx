@@ -200,28 +200,44 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Stats Strip */}
-          <div
-            className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl border shadow-sm"
-            style={{
-              backgroundColor: 'var(--bg-card)',
-              borderColor: 'var(--border)',
-            }}
+          {/* Community proof points */}
+          <section
+            aria-label="SkillSwap community stats"
+            className="mt-16 overflow-hidden rounded-[28px] border shadow-[0_24px_70px_-42px_rgba(13,148,136,0.5)]"
+            style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}
           >
-            {[
-              { label: 'Active Learners', value: '500+' },
-              { label: 'Skills Shared', value: '1,000+' },
-              { label: 'Completed Swaps', value: '2,000+' },
-              { label: 'Skill Categories', value: '12+' },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center py-2">
-                <div className="text-2xl sm:text-3xl font-extrabold text-[#0D9488]">{stat.value}</div>
-                <div className="text-xs sm:text-sm font-medium mt-1" style={{ color: 'var(--text-secondary)' }}>
-                  {stat.label}
-                </div>
+            <div className="flex flex-col gap-3 border-b px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8" style={{ borderColor: 'var(--border)' }}>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#0D9488]">The SkillSwap community</p>
+                <p className="mt-1 text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>Knowledge grows when it moves.</p>
               </div>
-            ))}
-          </div>
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
+                <Sparkles className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
+                Peer powered
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-px p-px md:grid-cols-4" style={{ backgroundColor: 'var(--border)' }}>
+              {[
+                { label: 'Active learners', value: '500+', note: 'Learning from one another', icon: Users },
+                { label: 'Skills shared', value: '1,000+', note: 'Ideas put into practice', icon: Sparkles },
+                { label: 'Completed swaps', value: '2,000+', note: 'Knowledge exchanged', icon: Zap },
+                { label: 'Skill categories', value: '12+', note: 'Ways to start learning', icon: Globe },
+              ].map((stat) => {
+                const Icon = stat.icon;
+                return (
+                  <div key={stat.label} className="group min-h-[176px] p-5 transition-colors sm:p-7" style={{ backgroundColor: 'var(--bg-card)' }}>
+                    <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0D9488]/10 text-[#0D9488] transition-transform group-hover:-translate-y-0.5">
+                      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </div>
+                    <div className="text-3xl font-extrabold tracking-tight text-[#0D9488] sm:text-4xl">{stat.value}</div>
+                    <div className="mt-1 text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{stat.label}</div>
+                    <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>{stat.note}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
         </div>
       </section>
 
